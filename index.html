@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peak Pulse Gym</title>
+  <style>
+    :root {
+      --bg: #050814;
+      --surface: rgba(15,23,42,0.92);
+      --accent: #fca311;
+      --accent-soft: #fcd980;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, rgba(252,163,17,0.18), transparent 24%),
+                  linear-gradient(180deg, #050814 0%, #090b16 100%);
+    }
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 50px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+    }
+    .brand {
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 26px;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--text); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+      gap: 32px;
+      align-items: center;
+      margin-top: 24px;
+    }
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 4vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+    .hero-copy p {
+      margin: 24px 0 0;
+      max-width: 650px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .button-primary {
+      background: var(--accent);
+      color: #0b1220;
+    }
+    .button-secondary {
+      border: 1px solid rgba(252,163,17,0.35);
+      color: var(--text);
+      background: rgba(15,23,42,0.75);
+    }
+    .button:hover { transform: translateY(-1px); box-shadow: 0 18px 30px rgba(252,163,17,0.14); }
+    .hero-visual {
+      position: relative;
+      min-height: 420px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(252,163,17,0.16), transparent 55%),
+                  radial-gradient(circle at top left, rgba(252,163,17,0.22), transparent 28%),
+                  #0b1220;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(252,163,17,0.2), transparent 30%);
+      pointer-events: none;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 42px;
+    }
+    .stat-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      min-height: 132px;
+    }
+    .stat-card h2 {
+      margin: 0 0 10px;
+      font-size: 2.1rem;
+      color: var(--accent);
+    }
+    .stat-card p {
+      margin: 0;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .features {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .feature {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+    .feature h3 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: white;
+    }
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .feature strong { color: var(--text); }
+    .footer {
+      margin-top: 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      nav a { margin-left: 14px; }
+      .stats, .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">Peak Pulse Gym</div>
+      <nav>
+        <a href="register.php">Register</a>
+        <a href="login.php">Log In</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Train harder. Recover smarter. Reach your peak.</h1>
+        <p>Peak Pulse Gym combines expert coaching, premium equipment, and vibrant community energy to help you transform your body and your mindset.</p>
+        <div class="hero-actions">
+          <a href="register.php" class="button button-primary">Become a member</a>
+          <a href="login.php" class="button button-secondary">Member log in</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="imggym.png" alt="Peak Pulse Gym" />
+      </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h2>24/7</h2>
+        <p>Open around the clock with guided training zones, cardio studios, and recovery spaces for every schedule.</p>
+      </div>
+      <div class="stat-card">
+        <h2>120+</h2>
+        <p>Weekly classes across strength, HIIT, yoga, mobility, and performance coaching powered by certified trainers.</p>
+      </div>
+      <div class="stat-card">
+        <h2>7d free</h2>
+        <p>Start with a free week trial to experience the gym, the classes, and the support before committing.</p>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <h3>Strength & conditioning</h3>
+        <p><strong>Elite equipment:</strong> power racks, bumper plates, sled tracks, kettlebells, and performance machines to build strength safely and effectively.</p>
+      </div>
+      <div class="feature">
+        <h3>Wellness support</h3>
+        <p><strong>Recovery amenities:</strong> saunas, foam rolling zones, guided stretching, and nutrition coaching to help your body recover and stay consistent.</p>
+      </div>
+      <div class="feature">
+        <h3>Coaching community</h3>
+        <p><strong>Expert trainers:</strong> personalized plans, small-group sessions, and accountability tools designed to keep you motivated.</p>
+      </div>
+      <div class="feature">
+        <h3>Goal tracking</h3>
+        <p><strong>Progress dashboards:</strong> track workouts, build routines, and measure strength, endurance, and wellness improvements every week.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Ready to transform your fitness? Get started today.</div>
+      <div><a href="register.php">Register</a> · <a href="login.php">Log In</a></div>
+    </footer>
+  </div>
+</body>
+</html>
